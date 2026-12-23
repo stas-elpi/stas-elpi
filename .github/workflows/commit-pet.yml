@@ -1,0 +1,21 @@
+name: Commit Pet
+on:
+  schedule:
+    - cron: "0 21 * * *"   # once a day, 21:00 UTC
+  workflow_dispatch:        # lets you run it by hand
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+jobs:
+  pet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit Pet
+        uses: yukurash/commit-pet@v1.0.2
+        with:
+          species: cat
+          name: Mochi
+          output: commit-pet.svg
+          theme: en
